@@ -14,11 +14,23 @@ namespace NormalWebAPI.Controllers
         {
             this.brandService = brandService;
         }
+
         [HttpGet]
-        public async Task<IActionResult> GtAllBrands()
+        public async Task<IActionResult> GetAllBrands()
         {
             var brands = await brandService.GetAllBrands();
             return Ok(brands);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetBrandById(int id)
+        {
+            var brand = await brandService.GetBrandById(id);
+            if (brand == null)
+            {
+                return NotFound($"Brand not found.");
+            }
+            return Ok(brand);
         }
     }
 }

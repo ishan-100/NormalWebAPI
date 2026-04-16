@@ -1,16 +1,25 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using NormalWebAPI.Models;
-namespace NormalWebAPI.Services;
 
-public class BrandService : IBrandService
+namespace NormalWebAPI.Services
 {
-    private readonly BykeStoresContext bykeContext;
-    public BrandService(BykeStoresContext bykeContext)
+    public class BrandService : IBrandService
     {
-        this.bykeContext = bykeContext;
-    }
-    public async Task<List<Brand>> GetAllBrands()
-    {
-        return await bykeContext.Brands.ToListAsync();
+        private readonly BykeStoresContext bykeContext;
+
+        public BrandService(BykeStoresContext bykeContext)
+        {
+            this.bykeContext = bykeContext;
+        }
+
+        public async Task<List<Brand>> GetAllBrands()
+        {
+            return await bykeContext.Brands.ToListAsync();
+        }
+
+        public async Task<Brand?> GetBrandById(int id)
+        {
+            return await bykeContext.Brands.FirstOrDefaultAsync(b => b.BrandId == id);
+        }
     }
 }
